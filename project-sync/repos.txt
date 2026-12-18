@@ -1,0 +1,50 @@
+# Repos der Org metricq, deren offene Issues und PRs in Project 20 getrackt werden.
+# Eine Zeile pro Repo; Kommentare mit '#'. metricq-sink-mqtt bewusst nicht aufgenommen.
+
+# Python
+metricq-python
+metricq-tools
+
+# C++ / HTA
+metricq-cpp
+hta
+metricq-db-hta
+metricq-db-hta-s3
+
+# Spec / Protokoll
+metricq
+metricq-protobuf
+metricq-rpc-docs
+
+# Weitere Sprachen
+metricq-js
+metricq-go
+metricq-gombinator
+
+# Manager & Wizard
+metricq-manager
+metricq-wizard
+metricq-wizard-backend
+metricq-wizard-frontend
+
+# Grafana & Web
+metricq-grafana
+grafana-metricq-datasource
+metricq-webview2
+metricq-sink-websocket
+
+# Transformer
+metricq-aggregator
+metricq-combinator
+metricq-transformer-vwmz
+metricq-import
+
+# Sources & Sinks (nur aktive)
+metricq-source-bacnet
+metricq-source-ipmi
+metricq-source-sysinfo
+metricq-source-snmp
+metricq-source-example
+metricq-source-http
+metricq-source-modbus
+metricq-sink-nsca

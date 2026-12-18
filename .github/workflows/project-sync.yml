@@ -1,0 +1,26 @@
+name: Project sync
+
+# Hält das Org-Project metricq/20 mit den offenen Issues und PRs der Repos aus repos.txt aktuell.
+on:
+  schedule:
+    - cron: "17 * * * *"   # stündlich
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [project-sync/**, .github/workflows/project-sync.yml]
+
+concurrency:
+  group: project-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fehlende Issues/PRs ins Project übernehmen
+        env:
+          # Classic PAT mit Scopes `project` und `repo` (oder fine-grained mit
+          # Org-Permission "Projects: read & write" und Lesezugriff auf Issues/PRs).
+          GH_TOKEN: ${{ secrets.PROJECT_SYNC_TOKEN }}
+        run: bash project-sync/sync.sh project-sync/repos.txt
